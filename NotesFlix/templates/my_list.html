@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-banner">
+    <h1>My List</h1>
+</div>
+
+<div class="row-container">
+    <div class="grid-content">
+        {% for subject in subjects %}
+            <div class="subject-card">
+                <div class="card-placeholder" style="background: linear-gradient(45deg, #cb2d3e, #ef473a);">
+                    <h3>{{ subject.title }}</h3>
+                </div>
+                <div class="card-details">
+                    <h4>{{ subject.title }}</h4>
+                    <div class="card-meta">
+                        <span class="rating"><i class="fas fa-star"></i> {{ subject.rating }}</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{{ url_for('subject_detail', subject_id=subject.id) }}" class="btn btn-play" title="View Notes"><i class="fas fa-play"></i> View</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Your list is empty. Add subjects from the <a href="{{ url_for('home') }}" style="color:var(--primary-color);">Home page</a>.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.grid-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+</style>
+{% endblock %}

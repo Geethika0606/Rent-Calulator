@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-banner">
+    <h1>All Subjects</h1>
+    <form class="search-form" method="GET" action="{{ url_for('subjects') }}">
+        <input type="text" name="q" placeholder="Search subjects..." value="{{ query }}" class="form-control" style="max-width:300px; display:inline-block;">
+        <button type="submit" class="btn btn-danger"><i class="fas fa-search"></i></button>
+    </form>
+</div>
+
+<div class="row-container">
+    <div class="grid-content">
+        {% for subject in subjects %}
+            <div class="subject-card">
+                <div class="card-placeholder" style="background: linear-gradient(45deg, #1f4037, #99f2c8); color:#000;">
+                    <h3>{{ subject.title }}</h3>
+                </div>
+                <div class="card-details">
+                    <h4>{{ subject.title }}</h4>
+                    <div class="card-meta">
+                        <span class="rating"><i class="fas fa-star"></i> {{ subject.rating }}</span>
+                        <span class="difficulty {{ subject.difficulty|lower }}">{{ subject.difficulty }}</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="{{ url_for('subject_detail', subject_id=subject.id) }}" class="btn btn-play" title="View Notes"><i class="fas fa-play"></i> View</a>
+                        <button class="btn btn-add" title="Add to My List" onclick="addToList({{ subject.id }})"><i class="fas fa-plus"></i></button>
+                    </div>
+                    {% if subject.professor_verified %}
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Prof. Verified</div>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p>No subjects found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.grid-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+.header-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+</style>
+{% endblock %}

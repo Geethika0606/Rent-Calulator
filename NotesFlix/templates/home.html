@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Welcome back, {{ current_user.name }}!</h1>
+    <p>Ready to binge-watch your syllabus?</p>
+</div>
+
+{% macro subject_row(title, subjects) %}
+    {% if subjects %}
+    <div class="row-container">
+        <h2 class="row-title">{{ title }}</h2>
+        <div class="row-content">
+            {% for subject in subjects %}
+                <div class="subject-card">
+                    <div class="card-placeholder">
+                        <h3>{{ subject.title }}</h3>
+                    </div>
+                    <div class="card-details">
+                        <h4>{{ subject.title }}</h4>
+                        <div class="card-meta">
+                            <span class="rating"><i class="fas fa-star"></i> {{ subject.rating }}</span>
+                            <span class="difficulty {{ subject.difficulty|lower }}">{{ subject.difficulty }}</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn btn-play" title="View Notes"><i class="fas fa-play"></i> View</a>
+                            <button class="btn btn-add" title="Add to My List" onclick="addToList({{ subject.id }})"><i class="fas fa-plus"></i></button>
+                        </div>
+                        {% if subject.professor_verified %}
+                            <div class="verified-badge"><i class="fas fa-check-circle"></i> Prof. Verified</div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+{% endmacro %}
+
+{{ subject_row('Trending Now', trending) }}
+{{ subject_row('Core CSE Subjects', core_cse) }}
+{{ subject_row('AI & Future Tech', ai_tech) }}
+{{ subject_row('Beginner Friendly', beginner) }}
+{% endblock %}
